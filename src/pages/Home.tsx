@@ -30,6 +30,7 @@ import {
   IconWorld,
   IconX,
 } from "@tabler/icons-react";
+import { useLocalStorage } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
@@ -201,7 +202,11 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [searchInput, setSearchInput] = useState("");
   const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [bannerVisible, setBannerVisible] = useState(true);
+  const [bannerVisible, setBannerVisible] = useLocalStorage({
+    key: "aggrex:home-banner-visible",
+    defaultValue: true,
+    getInitialValueInEffect: false,
+  });
   const favoriteQueryKey = ["news-preferences", "favorites", user?.id] as const;
   const favorites = useQuery({
     queryKey: favoriteQueryKey,

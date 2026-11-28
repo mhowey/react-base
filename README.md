@@ -6,8 +6,8 @@ AGGREX is built on the React Base full-stack app starter. The local checkout is
 
 On the headlines page, use the copy icon on a story to copy its source URL.
 The Remove Paywall button opens the third-party website in a new tab; paste a
-copied URL there if desired. The introduction banner can be closed for the
-current visit.
+copied URL there if desired. The introduction banner can be closed, and stays
+closed on later visits in the same browser.
 
 ## Local setup and sanity checks
 
